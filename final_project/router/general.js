@@ -1,8 +1,10 @@
+const axios = require('axios');
 const express = require('express');
 let books = require("./booksdb.js");
 let isValid = require("./auth_users.js").isValid;
 let users = require("./auth_users.js").users;
 const public_users = express.Router();
+const BASE_URL = "http://localhost:5000";
 
 
 public_users.post('/register', function (req, res) {
@@ -105,4 +107,58 @@ public_users.get('/review/:isbn', function (req, res) {
         message: "Book not found"
     });
 });
+
+// Task 10: Get all books using Async/Await
+const getAllBooks = async () => {
+    try {
+        const response = await axios.get(`${BASE_URL}/`);
+        console.log(response.data);
+        return response.data;
+    } catch (error) {
+        console.error(error.message);
+    }
+};
+
+// Task 11: Get book by ISBN using Async/Await
+const getBookByISBN = async (isbn) => {
+    try {
+        const response = await axios.get(
+            `${BASE_URL}/isbn/${isbn}`
+        );
+        console.log(response.data);
+        return response.data;
+    } catch (error) {
+        console.error(error.message);
+    }
+};
+
+// Task 12: Get books by author using Async/Await
+const getBooksByAuthor = async (author) => {
+    try {
+        const response = await axios.get(
+            `${BASE_URL}/author/${encodeURIComponent(author)}`
+        );
+        console.log(response.data);
+        return response.data;
+    } catch (error) {
+        console.error(error.message);
+    }
+};
+
+// Task 13: Get books by title using Async/Await
+const getBooksByTitle = async (title) => {
+    try {
+        const response = await axios.get(
+            `${BASE_URL}/title/${encodeURIComponent(title)}`
+        );
+        console.log(response.data);
+        return response.data;
+    } catch (error) {
+        console.error(error.message);
+    }
+};
 module.exports.general = public_users;
+module.exports.getAllBooks = getAllBooks;
+module.exports.getBookByISBN = getBookByISBN;
+module.exports.getBooksByAuthor = getBooksByAuthor;
+module.exports.getBooksByTitle = getBooksByTitle;
